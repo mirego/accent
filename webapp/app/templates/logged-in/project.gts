@@ -14,7 +14,7 @@ export default RouteTemplate<RouteTemplateSignature>(
   <template>
     {{pageTitle @controller.project.name}}
 
-    <div>
+    <div data-project-font-family={{@controller.project.fontFamily}}>
       {{#unless @controller.showError}}
         <style>
           {{htmlSafe @controller.colors}}

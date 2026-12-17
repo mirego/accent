@@ -11,6 +11,7 @@ defmodule Accent.GraphQL.Mutations.Project do
       arg(:name, non_null(:string))
       arg(:main_color, non_null(:string))
       arg(:logo, :string)
+      arg(:font_family, :project_font_family)
       arg(:language_id, non_null(:id))
 
       resolve(viewer_authorize(:create_project, &ProjectResolver.create/3))
@@ -21,6 +22,7 @@ defmodule Accent.GraphQL.Mutations.Project do
       arg(:name, non_null(:string))
       arg(:main_color, non_null(:string))
       arg(:logo, :string)
+      arg(:font_family, :project_font_family)
       arg(:is_file_operations_locked, :boolean)
 
       resolve(project_authorize(:update_project, &ProjectResolver.update/3))

@@ -29,12 +29,7 @@ defmodule Accent.GraphQL.Resolvers.Project do
   @spec create(any(), %{name: String.t(), language_id: String.t()}, GraphQLContext.t()) ::
           project_operation
   def create(_, args, info) do
-    params = %{
-      "name" => args.name,
-      "main_color" => args.main_color,
-      "logo" => args.logo,
-      "language_id" => args.language_id
-    }
+    params = Map.take(args, [:name, :main_color, :logo, :font_family, :language_id])
 
     case ProjectCreator.create(params: params, user: info.context[:conn].assigns[:current_user]) do
       {:ok, project} ->
@@ -55,21 +50,11 @@ defmodule Accent.GraphQL.Resolvers.Project do
   @spec update(Project.t(), %{name: String.t(), main_color: String.t()}, GraphQLContext.t()) ::
           project_operation
   def update(project, args, info) do
-    args =
-      Map.merge(
-        %{
-          is_file_operations_locked: nil,
-          logo: nil
-        },
-        args
-      )
-
-    params = %{
-      "name" => args.name,
-      "main_color" => args.main_color,
-      "logo" => args.logo,
-      "locked_file_operations" => args.is_file_operations_locked || false
-    }
+    params =
+      args
+      |> Map.take([:name, :main_color, :font_family])
+      |> Map.put(:logo, args[:logo])
+      |> Map.put(:locked_file_operations, args[:is_file_operations_locked] || false)
 
     case ProjectUpdater.update(
            project: project,

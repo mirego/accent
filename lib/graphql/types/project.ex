@@ -13,6 +13,11 @@ defmodule Accent.GraphQL.Types.Project do
   alias Accent.GraphQL.Resolvers.Revision
   alias Accent.GraphQL.Resolvers.Translation
 
+  enum :project_font_family do
+    value(:accent)
+    value(:system)
+  end
+
   object :projects do
     field(:meta, non_null(:pagination_meta))
     field(:entries, list_of(:project))
@@ -44,6 +49,7 @@ defmodule Accent.GraphQL.Types.Project do
     field(:main_color, :string)
     field(:last_synced_at, :datetime)
     field(:logo, :string)
+    field(:font_family, non_null(:project_font_family))
 
     field(:translations_count, non_null(:integer))
     field(:translated_count, non_null(:integer))

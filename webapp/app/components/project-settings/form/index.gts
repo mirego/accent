@@ -10,6 +10,8 @@ import onKey from 'ember-keyboard/modifiers/on-key';
 import {on} from '@ember/modifier';
 import AccEmojiPicker from 'accent-webapp/components/acc-emoji-picker/index';
 import ProjectLogo from 'accent-webapp/components/project-logo/index';
+import ProjectFontFamilySelect from 'accent-webapp/components/project-font-family-select/index';
+import type {ProjectFontFamily} from 'accent-webapp/queries/project';
 import XSvg from 'accent-webapp/svgs/assets/x.svg';
 import {scopedClass} from 'ember-scoped-css';
 import AsyncButton from 'accent-webapp/components/async-button/index';
@@ -22,12 +24,14 @@ interface Args {
     isFileOperationsLocked,
     name,
     mainColor,
-    logo
+    logo,
+    fontFamily
   }: {
     isFileOperationsLocked: boolean;
     name: string;
     mainColor: string;
     logo: string;
+    fontFamily: ProjectFontFamily;
   }) => Promise<any>;
 }
 
@@ -76,6 +80,11 @@ export default class ProjectSettingsForm extends Component<Args> {
               {{/if}}
             </div>
           </div>
+
+          <ProjectFontFamilySelect
+            @value={{this.fontFamily}}
+            @onChange={{this.setFontFamily}}
+          />
         </div>
 
         <AsyncButton
@@ -245,6 +254,9 @@ export default class ProjectSettingsForm extends Component<Args> {
   @tracked
   logo = this.args.project.logo;
 
+  @tracked
+  fontFamily: ProjectFontFamily = this.args.project.fontFamily;
+
   @action
   logoPicked(selection: string) {
     this.logo = selection;
@@ -258,7 +270,8 @@ export default class ProjectSettingsForm extends Component<Args> {
       isFileOperationsLocked: this.args.project.isFileOperationsLocked,
       name: this.name,
       mainColor: this.mainColor,
-      logo: this.logo
+      logo: this.logo,
+      fontFamily: this.fontFamily
     });
 
     this.isUpdatingProject = false;
@@ -283,5 +296,10 @@ export default class ProjectSettingsForm extends Component<Args> {
     this.mainColor = target.value;
 
     this.globalState.mainColor = this.mainColor;
+  }
+
+  @action
+  setFontFamily(fontFamily: ProjectFontFamily) {
+    this.fontFamily = fontFamily;
   }
 }

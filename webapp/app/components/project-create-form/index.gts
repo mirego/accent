@@ -11,6 +11,9 @@ import {fn} from '@ember/helper';
 import {on} from '@ember/modifier';
 import AccEmojiPicker from 'accent-webapp/components/acc-emoji-picker/index';
 import ProjectLogo from 'accent-webapp/components/project-logo/index';
+import ProjectFontFamilySelect from 'accent-webapp/components/project-font-family-select/index';
+import type {CreateProjectVariables} from 'accent-webapp/queries/create-project';
+import type {ProjectFontFamily} from 'accent-webapp/queries/project';
 import AccSelect from 'accent-webapp/components/acc-select/index';
 import LoadingContent from 'accent-webapp/components/loading-content/index';
 import {LinkTo} from '@ember/routing';
@@ -19,17 +22,7 @@ import AsyncButton from 'accent-webapp/components/async-button/index';
 interface Args {
   error: boolean;
   languages: any;
-  onCreate: ({
-    languageId,
-    name,
-    mainColor,
-    logo
-  }: {
-    languageId: string;
-    name: string;
-    mainColor: string;
-    logo: string;
-  }) => Promise<void>;
+  onCreate: (attributes: CreateProjectVariables) => Promise<void>;
 }
 
 export default class ProjectCreateForm extends Component<Args> {
@@ -73,6 +66,11 @@ export default class ProjectCreateForm extends Component<Args> {
           </AccEmojiPicker>
         </div>
       </div>
+
+      <ProjectFontFamilySelect
+        @value={{this.fontFamily}}
+        @onChange={{this.setFontFamily}}
+      />
 
       <div class='formItem'>
         <label class='formItem-label'>
@@ -274,6 +272,9 @@ export default class ProjectCreateForm extends Component<Args> {
   mainColor = '#28cb87';
 
   @tracked
+  fontFamily: ProjectFontFamily = 'ACCENT';
+
+  @tracked
   languagesCopy = this.args.languages;
 
   @tracked
@@ -316,7 +317,13 @@ export default class ProjectCreateForm extends Component<Args> {
     const mainColor = this.mainColor;
     const logo = this.logo;
 
-    await this.args.onCreate({languageId, name, mainColor, logo});
+    await this.args.onCreate({
+      languageId,
+      name,
+      mainColor,
+      logo,
+      fontFamily: this.fontFamily
+    });
 
     if (!this.isDestroyed) {
       this.isCreating = false;
@@ -335,6 +342,11 @@ export default class ProjectCreateForm extends Component<Args> {
     const target = event.target as HTMLInputElement;
 
     this.mainColor = target.value;
+  }
+
+  @action
+  setFontFamily(fontFamily: ProjectFontFamily) {
+    this.fontFamily = fontFamily;
   }
 
   @action

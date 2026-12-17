@@ -8,7 +8,7 @@ defmodule Accent.ProjectCreator do
   alias Accent.UserRemote.TokenGiver
   alias Ecto.Changeset
 
-  @required_fields ~w(name main_color language_id)a
+  @required_fields ~w(name main_color language_id font_family)a
   @optional_fields ~w(logo)a
   @bot %User{fullname: "API Client", bot: true}
 

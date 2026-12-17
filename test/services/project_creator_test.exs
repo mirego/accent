@@ -17,6 +17,7 @@ defmodule AccentTest.ProjectCreator do
     {:ok, project} = ProjectCreator.create(params: params, user: user)
 
     assert project.name === "OK"
+    assert project.font_family == :accent
     assert hd(project.revisions).project_id === project.id
     assert hd(project.revisions).language_id === language.id
     assert hd(project.revisions).master === true

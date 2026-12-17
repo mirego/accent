@@ -8,6 +8,7 @@ export default gql`
         name
         mainColor
         logo
+        fontFamily
         isFileOperationsLocked
         integrations {
           id

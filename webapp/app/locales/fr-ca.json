@@ -1239,6 +1239,11 @@
     }
   },
   "general": {
+    "project_font_family": {
+      "label": "Police de caractères",
+      "accent": "Accent (Inter)",
+      "system": "Police système par défaut"
+    },
     "application_name": "Accent",
     "company_name": "Mirego",
     "logout_button": "Se déconnecter",

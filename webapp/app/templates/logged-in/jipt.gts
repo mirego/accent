@@ -19,7 +19,7 @@ export default RouteTemplate<RouteTemplateSignature>(
       }
     </style>
 
-    <div>
+    <div data-project-font-family={{@controller.model.project.fontFamily}}>
       <JiptHeader @project={{@controller.model.project}} />
 
       <RevisionSelector

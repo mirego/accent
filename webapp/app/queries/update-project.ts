@@ -6,6 +6,7 @@ export default gql`
     $name: String!
     $mainColor: String!
     $logo: String
+    $fontFamily: ProjectFontFamily
     $isFileOperationsLocked: Boolean
   ) {
     updateProject(
@@ -13,11 +14,13 @@ export default gql`
       name: $name
       mainColor: $mainColor
       logo: $logo
+      fontFamily: $fontFamily
       isFileOperationsLocked: $isFileOperationsLocked
     ) {
       project {
         id
         name
+        fontFamily
         isFileOperationsLocked
       }
 

@@ -1,10 +1,11 @@
 defmodule Accent.ProjectUpdater do
   @moduledoc false
   import Canada, only: [can?: 2]
+  import Ecto.Changeset, only: [cast: 3, validate_required: 2]
 
   alias Accent.Repo
 
-  @optional_fields ~w(name main_color logo)a
+  @optional_fields ~w(name main_color logo font_family)a
 
   def update(project: project, params: params, user: user) do
     project
@@ -20,6 +21,8 @@ defmodule Accent.ProjectUpdater do
         @optional_fields
       end
 
-    Ecto.Changeset.cast(schema, params, fields)
+    schema
+    |> cast(params, fields)
+    |> validate_required([:font_family])
   end
 end

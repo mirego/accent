@@ -1,5 +1,7 @@
 import {gql} from '@apollo/client/core';
 
+export type ProjectFontFamily = 'ACCENT' | 'SYSTEM';
+
 export interface ProjectQueryVariables {
   projectId: string;
 }
@@ -9,6 +11,7 @@ export interface ProjectQueryResponseProject {
   name: string;
   mainColor: string;
   logo: string;
+  fontFamily: ProjectFontFamily;
 
   viewerPermissions: string[];
 
@@ -69,6 +72,7 @@ export default gql`
         name
         mainColor
         logo
+        fontFamily
 
         viewerPermissions
 

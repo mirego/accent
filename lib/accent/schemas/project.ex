@@ -16,6 +16,7 @@ defmodule Accent.Project do
     field(:name, :string)
     field(:main_color, :string)
     field(:logo, :string)
+    field(:font_family, Ecto.Enum, values: [:accent, :system], default: :accent)
     field(:last_synced_at, :utc_datetime)
     field(:locked_file_operations, :boolean, default: false)
 

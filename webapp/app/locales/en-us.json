@@ -1239,6 +1239,11 @@
     }
   },
   "general": {
+    "project_font_family": {
+      "label": "Font family",
+      "accent": "Accent (Inter)",
+      "system": "System default"
+    },
     "application_name": "Accent",
     "company_name": "Mirego",
     "logout_button": "Logout",
